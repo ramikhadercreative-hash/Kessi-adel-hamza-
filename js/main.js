@@ -6,6 +6,8 @@
 (function () {
     'use strict';
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // =========================================================================
     // 1. Real Algerian Works & Events Data
     // =========================================================================
@@ -15,49 +17,49 @@
             title: 'Algerian Sports Festival',
             year: '2024 — 2025',
             image: 'assets/images/SPORT%20FESTIVAL.png',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'sports-expo-safex',
             title: 'Sport Exhibition Expo (SAFEX)',
             year: '2024',
             image: 'assets/images/EXCEL%20EXPO%20EVENT.png',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'major-sport-event',
             title: 'National Sport Event',
             year: '2024',
             image: 'assets/images/SPORT%20EVENT.png',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'food-festival-nestle',
             title: 'Food Festival & Nestlé Activation',
             year: '2023',
             image: 'assets/images/FOOD%20FESTIVAL%20EVENT.png',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'restaurant-branding-alger',
             title: 'Food & Restaurant Branding',
             year: '2023',
             image: 'assets/images/restaurant-branding.jpg',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'stadium-sports-events',
             title: 'Nelson Mandela Stadium Events',
             year: '2023 — 2024',
             image: 'assets/images/real-algerian-stadium.jpg',
-            link: './works.html'
+            link: './works/'
         },
         {
             id: 'aiesec-summit',
             title: 'AIESEC Leadership Summit',
             year: '2022',
             image: 'assets/images/aiesec-summit.jpg',
-            link: './works.html'
+            link: './works/'
         }
     ];
 
@@ -69,15 +71,16 @@
         const percentEl = document.getElementById('preloader-percent');
         const barEl = document.getElementById('preloader-bar');
 
-        if (!preloader || !percentEl || !barEl) {
+        if (!preloader || !percentEl || !barEl || prefersReducedMotion) {
+            if (preloader) preloader.style.display = 'none';
+            document.body.classList.remove('no-scroll');
             document.body.classList.add('is-loaded');
             return;
         }
 
-        const duration = 1800; // 1.8 seconds duration
+        const duration = 1600;
         const startTime = performance.now();
 
-        // Easing function cubic-bezier(0.55, 0, 0.35, 1) approximation
         function ease(t) {
             return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
@@ -94,7 +97,6 @@
             if (progress < 1) {
                 requestAnimationFrame(updateProgress);
             } else {
-                // Completed: hold briefly, then fade out smoothly
                 setTimeout(() => {
                     preloader.classList.add('fade-out');
                     document.body.classList.remove('no-scroll');
@@ -102,7 +104,7 @@
                     setTimeout(() => {
                         preloader.style.display = 'none';
                     }, 800);
-                }, 220);
+                }, 180);
             }
         }
 
@@ -123,7 +125,6 @@
                 const charSpan = document.createElement('span');
                 charSpan.className = 'rolling-char';
                 charSpan.textContent = char;
-                // 30ms stagger between letters
                 charSpan.style.transitionDelay = `${index * 30}ms`;
                 wrap.appendChild(charSpan);
             });
@@ -135,7 +136,7 @@
     // =========================================================================
     function initColorCycler() {
         const titleEl = document.getElementById('hero-title');
-        if (!titleEl) return;
+        if (!titleEl || prefersReducedMotion) return;
 
         const colors = [
             '#FFF75E', // Yellow
@@ -144,7 +145,7 @@
         ];
 
         let currentIndex = 0;
-        const holdTime = 2000; // 2 seconds hold
+        const holdTime = 2000;
 
         function nextColor() {
             currentIndex = (currentIndex + 1) % colors.length;
@@ -152,7 +153,6 @@
             setTimeout(nextColor, holdTime + 2500);
         }
 
-        // Initial color setup
         titleEl.style.color = colors[0];
         setTimeout(nextColor, holdTime);
     }
@@ -164,7 +164,6 @@
         const canvasContainer = document.getElementById('hero-canvas');
         if (!canvasContainer) return;
 
-        // Mathematical helper functions from Framer model
         function pseudoRandom(e) {
             const t = Math.sin(e * 127.1 + 311.7) * 43758.5453;
             return t - Math.floor(t);
@@ -204,15 +203,14 @@
             return geo.containerHeight / 2 + layout.swingSign * zoomFactor * arcRadius - geo.cardHeight / 2;
         }
 
-        // Geometry state
         const geo = {
             containerWidth: window.innerWidth,
             containerHeight: window.innerHeight,
             cardWidth: 180,
             cardHeight: 135,
-            arcHeight: 65,     // 65% arc amplitude
-            centreZoom: 0.18,  // 18% center zoom
-            speed: 22          // pixels per second
+            arcHeight: 65,
+            centreZoom: 0.18,
+            speed: 22
         };
 
         function updateCardDimensions() {
@@ -221,17 +219,14 @@
             geo.containerHeight = window.innerHeight;
 
             if (w < 810) {
-                // Mobile
                 geo.cardWidth = 96;
                 geo.cardHeight = 72;
                 geo.speed = 15;
             } else if (w < 1200) {
-                // Tablet
                 geo.cardWidth = 148;
                 geo.cardHeight = 111;
                 geo.speed = 18;
             } else {
-                // Desktop
                 geo.cardWidth = 180;
                 geo.cardHeight = 135;
                 geo.speed = 22;
@@ -240,11 +235,10 @@
 
         updateCardDimensions();
 
-        // Build DOM elements for each card
         const cardElements = [];
         let layouts = [];
 
-        WORKS_DATA.forEach((work, index) => {
+        WORKS_DATA.forEach((work) => {
             const cardLink = document.createElement('a');
             cardLink.className = 'floating-card';
             cardLink.href = work.link;
@@ -252,7 +246,7 @@
 
             cardLink.innerHTML = `
                 <div class="card-inner">
-                    <img class="card-img" src="${work.image}" alt="${work.title}" draggable="false" loading="lazy">
+                    <img class="card-img" src="${work.image}" alt="${work.title}" draggable="false" decoding="async" loading="eager">
                 </div>
                 <div class="card-label">
                     <span class="card-label-title">${work.title}</span>
@@ -260,7 +254,6 @@
                 </div>
             `;
 
-            // Hover interactions
             cardLink.addEventListener('mouseenter', () => {
                 canvasContainer.classList.add('has-hovered');
                 cardLink.classList.add('is-hovered');
@@ -283,28 +276,35 @@
         refreshLayouts();
         window.addEventListener('resize', refreshLayouts);
 
-        // Motion & Physics State
         let targetOffset = 0;
         let currentOffset = 0;
         let lastTimestamp = performance.now();
+        let rafId = null;
 
-        // Scroll boost
+        // Desktop wheel scroll boost
         window.addEventListener('wheel', (e) => {
             targetOffset += e.deltaY * 0.45;
         }, { passive: true });
 
-        // Physics render loop
-        function tick(timestamp) {
-            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
-            lastTimestamp = timestamp;
+        // Mobile touch swipe boost
+        let lastTouchX = null;
+        window.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) lastTouchX = e.touches[0].clientX;
+        }, { passive: true });
 
-            // Constant drift
-            targetOffset += geo.speed * dt;
+        window.addEventListener('touchmove', (e) => {
+            if (lastTouchX !== null && e.touches && e.touches[0]) {
+                const dx = e.touches[0].clientX - lastTouchX;
+                targetOffset += dx * 1.1;
+                lastTouchX = e.touches[0].clientX;
+            }
+        }, { passive: true });
 
-            // Spring smoothing
-            currentOffset += (targetOffset - currentOffset) * 0.08;
+        window.addEventListener('touchend', () => {
+            lastTouchX = null;
+        }, { passive: true });
 
-            // Position each card
+        function renderPositions() {
             cardElements.forEach((cardEl, i) => {
                 const layout = layouts[i];
                 if (!layout) return;
@@ -312,19 +312,45 @@
                 const x = calculateCardX(layout, geo, currentOffset);
                 const zoomFactor = calculateZoomFactor(geo, x);
                 const y = calculateCardY(layout, geo, zoomFactor);
-
                 const centerScale = 1 + zoomFactor * geo.centreZoom;
 
-                // Apply geometry
                 cardEl.style.width = `${geo.cardWidth}px`;
                 cardEl.style.height = `${geo.cardHeight}px`;
                 cardEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${centerScale.toFixed(3)})`;
             });
-
-            requestAnimationFrame(tick);
         }
 
-        requestAnimationFrame(tick);
+        if (prefersReducedMotion) {
+            renderPositions();
+            return;
+        }
+
+        function tick(timestamp) {
+            const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+            lastTimestamp = timestamp;
+
+            targetOffset += geo.speed * dt;
+            currentOffset += (targetOffset - currentOffset) * 0.08;
+
+            renderPositions();
+            rafId = requestAnimationFrame(tick);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            } else {
+                lastTimestamp = performance.now();
+                if (rafId === null) {
+                    rafId = requestAnimationFrame(tick);
+                }
+            }
+        });
+
+        rafId = requestAnimationFrame(tick);
     }
 
     // =========================================================================
@@ -339,16 +365,29 @@
         toggleBtn.addEventListener('click', () => {
             const isOpen = toggleBtn.classList.toggle('active');
             drawer.classList.toggle('open', isOpen);
+            drawer.setAttribute('aria-hidden', String(!isOpen));
+            toggleBtn.setAttribute('aria-expanded', String(isOpen));
             document.body.classList.toggle('no-scroll', isOpen);
         });
 
-        // Close on link click
         drawer.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 toggleBtn.classList.remove('active');
                 drawer.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+                toggleBtn.setAttribute('aria-expanded', 'false');
                 document.body.classList.remove('no-scroll');
             });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                toggleBtn.classList.remove('active');
+                drawer.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('no-scroll');
+            }
         });
     }
 

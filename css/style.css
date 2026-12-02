@@ -190,9 +190,20 @@ body.no-scroll {
     transition: opacity 1.2s var(--ease-smooth) 0.3s, transform 1.2s var(--ease-smooth) 0.3s;
 }
 
-body.is-loaded .site-header {
+body.is-loaded .site-header,
+.site-header.is-static {
     opacity: 1;
     transform: translateY(0);
+}
+
+.nav-link.is-active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-hover);
+}
+
+.nav-link.is-active .nav-bracket {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .brand-logo {
@@ -581,6 +592,13 @@ body.is-loaded .bottom-bar {
     transform: translateY(0);
 }
 
+.bottom-bar.is-static {
+    position: relative;
+    margin-top: 40px;
+    opacity: 1;
+    transform: none;
+}
+
 .bottom-role,
 .bottom-location,
 .bottom-credit {
@@ -885,5 +903,17 @@ body.is-loaded .bottom-bar {
     .experience-item {
         flex-direction: column;
         gap: 6px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

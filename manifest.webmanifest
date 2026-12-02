@@ -1,0 +1,21 @@
+{
+  "name": "Ké HAMZA — Marketing Strategist & Event Planner",
+  "short_name": "Ké HAMZA",
+  "description": "Portfolio of Kessi Adel Hamza (Ké HAMZA) — Marketing Strategist, Event Planner & Founder of Flipex Center.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "assets/images/favicon-light.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/favicon-dark.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}
