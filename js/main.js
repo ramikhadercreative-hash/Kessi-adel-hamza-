@@ -12,44 +12,37 @@
     const WORKS_DATA = [
         {
             id: 'algerian-sports-festival',
-            title: 'Festival des Sports d’Alger',
+            title: 'Algerian Sports Festival',
             year: '2024 — 2025',
-            image: 'assets/images/real-algerian-sports-festival.jpg',
+            image: 'assets/images/SPORT%20FESTIVAL.png',
             link: './works.html'
         },
         {
             id: 'sports-expo-safex',
             title: 'Sport Exhibition Expo (SAFEX)',
             year: '2024',
-            image: 'assets/images/real-algerian-safex.jpg',
+            image: 'assets/images/EXCEL%20EXPO%20EVENT.png',
             link: './works.html'
         },
         {
-            id: 'real-estate-safex',
-            title: 'Real Estate Marketing (SAFEX)',
+            id: 'major-sport-event',
+            title: 'National Sport Event',
             year: '2024',
-            image: 'assets/images/real-algerian-real-estate.jpg',
+            image: 'assets/images/SPORT%20EVENT.png',
             link: './works.html'
         },
         {
-            id: 'nestle-activation',
-            title: 'Nestlé Marketing Supervisor Team',
+            id: 'food-festival-nestle',
+            title: 'Food Festival & Nestlé Activation',
             year: '2023',
-            image: 'assets/images/nestle-marketing.jpg',
+            image: 'assets/images/FOOD%20FESTIVAL%20EVENT.png',
             link: './works.html'
         },
         {
             id: 'restaurant-branding-alger',
-            title: 'Food & Restaurant Branding Alger',
+            title: 'Food & Restaurant Branding',
             year: '2023',
-            image: 'assets/images/real-algerian-restaurant.jpg',
-            link: './works.html'
-        },
-        {
-            id: 'flipex-center',
-            title: 'Flipex Center (English & AI)',
-            year: '2025',
-            image: 'assets/images/flipex-center.jpg',
+            image: 'assets/images/restaurant-branding.jpg',
             link: './works.html'
         },
         {
@@ -57,6 +50,13 @@
             title: 'Nelson Mandela Stadium Events',
             year: '2023 — 2024',
             image: 'assets/images/real-algerian-stadium.jpg',
+            link: './works.html'
+        },
+        {
+            id: 'aiesec-summit',
+            title: 'AIESEC Leadership Summit',
+            year: '2022',
+            image: 'assets/images/aiesec-summit.jpg',
             link: './works.html'
         }
     ];
